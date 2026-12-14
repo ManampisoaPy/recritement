@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recrutement - Rejoignez notre équipe</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e7f0ff, #f5edff);
+            color: #26344a;
+        }
+
+        .conteneur {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.10);
+        }
+
+        .entete {
+            text-align: center;
+            padding: 35px 20px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+        }
+
+        .entete h1 {
+            margin: 0 0 12px;
+        }
+
+        .entete p {
+            line-height: 1.6;
+        }
+
+        .contenu {
+            padding: 30px;
+        }
+
+        .contenu h2 {
+            text-align: center;
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+
+        .intro {
+            text-align: center;
+            color: #667085;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d0d7e2;
+            border-radius: 9px;
+            outline: none;
+            font-size: 15px;
+            background: #fafcff;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px #dbeafe;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .bouton {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .bouton:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        .pied {
+            text-align: center;
+            padding: 18px;
+            background: #f8fafc;
+            color: #667085;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="conteneur">
+
+    <div class="entete">
+        <h1>✨ Rejoignez notre équipe !</h1>
+
+        <p>
+            Vous avez des idées, de la motivation et l'envie d'apprendre ?
+            Nous serions heureux de vous accueillir parmi nous.
+        </p>
+    </div>
+
+    <div class="contenu">
+
+        <h2>Formulaire de candidature</h2>
+
+        <p class="intro">
+            Chaque talent compte, chaque idée est importante.
+            Remplissez ce formulaire afin de nous faire découvrir votre profil.
+        </p>
+
+        <form action="{{ url_for('envoyer') }}"
+      method="POST"
+      enctype="multipart/form-data">
+
+            <label>Nom</label>
+            <input type="text" name="nom"
+                   placeholder="Votre nom" required>
+
+            <label>Prénom</label>
+            <input type="text" name="prenom"
+                   placeholder="Votre prénom" required>
+
+            <label>Adresse e-mail</label>
+            <input type="email" name="email"
+                   placeholder="exemple@gmail.com" required>
+
+            <label>Téléphone</label>
+            <input type="tel" name="telephone"
+                   placeholder="Votre numéro de téléphone">
+
+            <label>Quel poste souhaitez-vous rejoindre ?</label>
+            <select name="poste" required>
+                <option value="">-- Choisissez un poste --</option>
+                <option>Développement informatique</option>
+                <option>Marketing numérique</option>
+                <option>Communication</option>
+                <option>Gestion de projet</option>
+                <option>Autre</option>
+            </select>
+
+            <label>Présentez-vous en quelques mots</label>
+            <textarea name="presentation" rows="4"
+                      placeholder="Parlez-nous de vous, de vos compétences et de votre motivation..."></textarea>
+
+            <label>Votre CV (PDF)</label>
+            <input type="file" name="cv" accept=".pdf" required>
+
+            <label>Votre photo</label>
+            <input type="file" name="photo"
+       accept=".jpg,.jpeg,.png" required>
+            <button type="submit" class="bouton">
+                Envoyer ma candidature 🚀
+            </button>
+
+        </form>
+
+    </div>
+{% with messages = get_flashed_messages() %}
+    {% for message in messages %}
+        <p style="background:#dcfce7;
+                  color:#166534;
+                  padding:12px;
+                  border-radius:8px;">
+            {{ message }}
+        </p>
+    {% endfor %}
+{% endwith %}
+
+    <div class="pied">
+        Merci pour votre intérêt et votre confiance ❤️
+    </div>
+
+</div>
+
+</body>
+</html>
